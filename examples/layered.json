@@ -1,0 +1,16 @@
+{
+  "service": "env-audit",
+  "database": {
+    "host": "127.0.0.1",
+    "port": 5432,
+    "pool": 5
+  },
+  "features": [
+    "baseline",
+    "merge"
+  ],
+  "telemetry": {
+    "enabled": true,
+    "sample_rate": 0.25
+  }
+}

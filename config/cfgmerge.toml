@@ -1,0 +1,8 @@
+# Reference merge policy for local profiles.
+[merge]
+array_mode = "replace"
+max_depth = 32
+
+[output]
+indent = 2
+sort_keys = false
