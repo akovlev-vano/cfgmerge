@@ -29,12 +29,19 @@ printf '%s' "$out" | "$PYTHON_BIN" -c 'import json,sys; data=json.load(sys.stdin
 out="$("$ROOT_DIR/bin/cfgmerge" --array append "$TMP_DIR/base.json" "$TMP_DIR/local.json")"
 printf '%s' "$out" | "$PYTHON_BIN" -c 'import json,sys; data=json.load(sys.stdin); assert data["features"]==["audit","merge"]' || fail "array append"
 
+out="$("$ROOT_DIR/bin/cfgmerge" --array=append "$TMP_DIR/base.json" "$TMP_DIR/local.json")"
+printf '%s' "$out" | "$PYTHON_BIN" -c 'import json,sys; data=json.load(sys.stdin); assert data["features"]==["audit","merge"]' || fail "inline array append"
+
 "$ROOT_DIR/bin/cfgmerge" --indent 0 --output "$TMP_DIR/merged.json" "$TMP_DIR/base.json" "$TMP_DIR/local.json"
 "$PYTHON_BIN" -c 'import json,sys; data=json.load(open(sys.argv[1], encoding="utf-8")); assert data["db"]["port"]==6543' "$TMP_DIR/merged.json" || fail "output file"
 
 printf '%s\n' '{"broken":' > "$TMP_DIR/broken.json"
 if "$ROOT_DIR/bin/cfgmerge" "$TMP_DIR/broken.json" >/dev/null 2>&1; then
   fail "invalid JSON accepted"
+fi
+
+if "$ROOT_DIR/bin/cfgmerge" "$TMP_DIR/missing.json" >/dev/null 2>&1; then
+  fail "missing file accepted"
 fi
 
 if "$ROOT_DIR/bin/cfgmerge" --indent 9 "$TMP_DIR/base.json" >/dev/null 2>&1; then
